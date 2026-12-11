@@ -2,88 +2,90 @@
 
 # Heimdall
 
-**Access, credential and authorisation management for the Asgard suite.**
+**Gestión de accesos, credenciales y autorizaciones para la suite Asgard.**
 
-**English** · [Español](README.es.md)
+**Español** · [English](README.en.md)
 
-## Disclaimer
+## Aviso legal
 
-**This is a personal project, provided "as is", without warranty of any kind, express or implied.**
+**Este es un proyecto personal, ofrecido «tal cual», sin garantía de ningún tipo, expresa ni implícita.**
 
-I am not responsible for any use, misuse, deployment, data loss, security incident, service interruption or damage of any kind arising from this software, its images or its documentation. **I expressly disclaim all liability** to the fullest extent permitted by law.
+No me hago responsable de ningún uso, mal uso, despliegue, pérdida de datos, incidente de seguridad, interrupción del servicio o daño de cualquier naturaleza derivado de este software, de sus imágenes o de su documentación. **Rechazo expresamente toda responsabilidad** en la máxima medida que permita la ley.
 
-Support is voluntary and at my discretion: I help when I can and when I want to, with no obligation, no service level, no deadline and no guarantee of an answer. Nothing here constitutes a commercial commitment, a professional service or a promise of maintenance.
+El soporte es voluntario y queda a mi criterio: ayudo cuando puedo y cuando quiero, sin obligación, sin nivel de servicio, sin plazo y sin garantía de respuesta. Nada de lo aquí escrito constituye un compromiso comercial, un servicio profesional ni una promesa de mantenimiento.
 
-Use it at your own risk, and evaluate it yourself before putting it anywhere that matters.
+Úsalo bajo tu responsabilidad y evalúalo por tu cuenta antes de ponerlo en cualquier sitio que importe.
 
-Heimdall is the internal service that answers three questions for every application of
-the suite: *who is calling*, *what may it do*, and *which credential or token proves it*.
-Identities live in one place, so each application asks instead of keeping its own copy
-of the same answer.
+Heimdall es el servicio interno que responde a tres preguntas para cada aplicación de la
+suite: *quién llama*, *qué puede hacer* y *qué credencial o token lo demuestra*. Las
+identidades viven en un solo sitio, de forma que cada aplicación pregunta en lugar de
+guardar su propia copia de la misma respuesta.
 
-## Screens
+## Pantallas
 
-### Identities
+### Identidades
 
-One register for the people and the applications of the ecosystem, with search, type and
-state filters, and a page size that keeps the list readable.
+Un único registro para las personas y las aplicaciones del ecosistema, con búsqueda,
+filtros por tipo y estado, y un tamaño de página que mantiene la lista legible.
 
-![Identity list](screenshots/identities-list.jpg)
+![Lista de identidades](screenshots/identities-list.jpg)
 
-### One identity, with the permissions it holds
+### Una identidad, con los permisos que ostenta
 
-A user is one record with a UUID as its primary identifier, a state and the permission
-level it holds inside each application. Each application defines what a level means;
-Heimdall stores it and never interprets it.
+Un usuario es un registro con un UUID como identificador principal, un estado y el nivel
+de permiso que tiene dentro de cada aplicación. Cada aplicación define qué significa un
+nivel; Heimdall lo guarda y nunca lo interpreta.
 
-![Identity detail, light theme](screenshots/identity-detail-light.jpg)
+![Detalle de una identidad, tema claro](screenshots/identity-detail-light.jpg)
 
-The console ships a light and a dark theme; the choice belongs to the operator and lives
-in the browser.
+La consola tiene tema claro y oscuro; la elección es del operador y vive en su perfil.
 
-![Identity detail, dark theme](screenshots/identity-detail-dark.jpg)
+![Detalle de una identidad, tema oscuro](screenshots/identity-detail-dark.jpg)
 
-## What works today
+## Qué funciona hoy
 
-- **Identities** — users and applications, with creation, edition, search, filters,
-  pagination and the state chain `active → suspended → disabled`.
-- **Permissions** — one level per user and application, set and removed from the identity
-  detail, listed from both sides.
-- **Interface** — one shell for the whole console, two themes, Spanish and English.
+- **Identidades** — usuarios y aplicaciones, con alta, edición, búsqueda, filtros,
+  paginación y la cadena de estados `activa → suspendida → deshabilitada`.
+- **Permisos** — un nivel por usuario y aplicación, que se fija y se retira desde el
+  detalle de la identidad y se lista desde ambos lados.
+- **Interfaz** — un solo armazón para toda la consola, dos temas, español e inglés, y las
+  preferencias guardadas en el perfil.
 
-## Roadmap
+## Hoja de ruta
 
-The session module (sign-in and the operator session) and the token module (short-lived
-access tokens for the applications of the suite) are the next milestones. The application
-surface of the API is already designed and will be served by the token module.
+El módulo de sesión (acceso y sesión del operador) y el módulo de tokens (tokens de acceso
+de vida corta para las aplicaciones de la suite) son los siguientes hitos. La superficie
+de API para aplicaciones ya está diseñada y la servirá el módulo de tokens.
 
 ## Stack
 
-| Part | Technology |
+| Parte | Tecnología |
 |---|---|
-| Backend | Node.js 24 · Fastify 5 · layered `api → service → repository → domain` |
-| Interface | React 19 · Vite · Tailwind CSS on a fixed token set |
-| Database | PostgreSQL, versioned SQL migrations |
-| Contract | REST with a written, versioned contract |
+| Backend | Node.js 24 · Fastify 5 · capas `api → service → repository → domain` |
+| Interfaz | React 19 · Vite · Tailwind CSS sobre un conjunto fijo de tokens |
+| Base de datos | PostgreSQL, con migraciones SQL versionadas |
+| Contrato | REST con un contrato escrito y versionado |
 
-## Run it locally
+## Cómo ejecutarlo en local
 
-1. Copy `.env.example` to `.env` and fill the `HEIMDALL_*` values.
-2. Start the database with `docker compose up -d db`.
-3. Apply the migrations with `npm run migrate` in `apps/api`.
-4. Start the API and the interface in development mode.
+1. Copia `.env.example` a `.env` y rellena los valores `HEIMDALL_*`.
+2. Levanta la base de datos con `docker compose up -d db`.
+3. Aplica las migraciones con `npm run migrate` dentro de `apps/api`.
+4. Arranca la API y la interfaz en modo desarrollo.
 
-## License
+## Licencia
 
-The source code and the documentation of this project are released under the **ISC
-license**, the same license as the source repository: use, copy, modify and distribute,
-with or without a fee, keeping the copyright notice and this permission notice in every
-copy. The full text is in [LICENSE](LICENSE).
+El código y la documentación de este proyecto se publican bajo la **licencia ISC**, la
+misma que el repositorio de origen: usar, copiar, modificar y distribuir, con o sin pago,
+conservando el aviso de copyright y este permiso en cada copia. El texto completo está en
+[LICENSE](LICENSE).
 
-The disclaimer above and the warranty clause of the license say the same thing in two
-ways: the software comes as it is, and the author answers for nothing.
+El aviso legal de arriba y la cláusula de garantía de la licencia dicen lo mismo de dos
+formas: el software va tal cual y el autor no responde de nada.
 
 ---
 
-*This page is the public presentation of Heimdall. The development documentation, the
-decisions and the module history live in the source repository of the project.*
+*Esta página es la presentación pública de Heimdall. La documentación de desarrollo, las
+decisiones y el historial por módulos viven en el repositorio de origen del proyecto.*
+
+**Español** · [English](README.en.md)
