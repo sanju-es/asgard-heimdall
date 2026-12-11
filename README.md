@@ -4,6 +4,16 @@
 
 **Access, credential and authorisation management for the Asgard suite.**
 
+## Disclaimer
+
+**This is a personal project, provided "as is", without warranty of any kind, express or implied.**
+
+I am not responsible for any use, misuse, deployment, data loss, security incident, service interruption or damage of any kind arising from this software, its images or its documentation. **I expressly disclaim all liability** to the fullest extent permitted by law.
+
+Support is voluntary and at my discretion: I help when I can and when I want to, with no obligation, no service level, no deadline and no guarantee of an answer. Nothing here constitutes a commercial commitment, a professional service or a promise of maintenance.
+
+Use it at your own risk, and evaluate it yourself before putting it anywhere that matters.
+
 Heimdall is the internal service that answers three questions for every application of
 the suite: *who is calling*, *what may it do*, and *which credential or token proves it*.
 Identities live in one place, so each application asks instead of keeping its own copy
