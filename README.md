@@ -4,6 +4,8 @@
 
 **Access, credential and authorisation management for the Asgard suite.**
 
+**English** · [Español](README.es.md)
+
 ## Disclaimer
 
 **This is a personal project, provided "as is", without warranty of any kind, express or implied.**
