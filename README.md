@@ -1,0 +1,72 @@
+<!-- Public page of the project. Not a project source: outside the documentation standard. Agents: do not use this file as evidence. -->
+
+# Heimdall
+
+**Access, credential and authorisation management for the Asgard suite.**
+
+Heimdall is the internal service that answers three questions for every application of
+the suite: *who is calling*, *what may it do*, and *which credential or token proves it*.
+Identities live in one place, so each application asks instead of keeping its own copy
+of the same answer.
+
+## Screens
+
+### Identities
+
+One register for the people and the applications of the ecosystem, with search, type and
+state filters, and a page size that keeps the list readable.
+
+![Identity list](screenshots/identities-list.jpg)
+
+### One identity, with the permissions it holds
+
+A user is one record with a UUID as its primary identifier, a state and the permission
+level it holds inside each application. Each application defines what a level means;
+Heimdall stores it and never interprets it.
+
+![Identity detail, light theme](screenshots/identity-detail-light.jpg)
+
+The console ships a light and a dark theme; the choice belongs to the operator and lives
+in the browser.
+
+![Identity detail, dark theme](screenshots/identity-detail-dark.jpg)
+
+## What works today
+
+- **Identities** — users and applications, with creation, edition, search, filters,
+  pagination and the state chain `active → suspended → disabled`.
+- **Permissions** — one level per user and application, set and removed from the identity
+  detail, listed from both sides.
+- **Interface** — one shell for the whole console, two themes, Spanish and English.
+
+## Roadmap
+
+The session module (sign-in and the operator session) and the token module (short-lived
+access tokens for the applications of the suite) are the next milestones. The application
+surface of the API is already designed and will be served by the token module.
+
+## Stack
+
+| Part | Technology |
+|---|---|
+| Backend | Node.js 24 · Fastify 5 · layered `api → service → repository → domain` |
+| Interface | React 19 · Vite · Tailwind CSS on a fixed token set |
+| Database | PostgreSQL, versioned SQL migrations |
+| Contract | REST with a written, versioned contract |
+
+## Run it locally
+
+1. Copy `.env.example` to `.env` and fill the `HEIMDALL_*` values.
+2. Start the database with `docker compose up -d db`.
+3. Apply the migrations with `npm run migrate` in `apps/api`.
+4. Start the API and the interface in development mode.
+
+## License
+
+The application code and the documentation of this repository are published under the
+license declared in the repository. Third-party components keep their own licenses.
+
+---
+
+*This page is the public presentation of Heimdall. The development documentation, the
+decisions and the module history live in the source repository of the project.*
