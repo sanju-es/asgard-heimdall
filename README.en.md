@@ -47,8 +47,8 @@ in the profile.
 
 - **Identities** — users and applications, with creation, edition, search, filters,
   pagination and the state chain `active → suspended → disabled`.
-- **Permissions** — one level per user and application, set and removed from the identity
-  detail, listed from both sides.
+- **Permissions** — the level of a user inside each application is shown in its record;
+  it arrives with the integration of the application and is not edited in the console.
 - **Interface** — one shell for the whole console, two themes, Spanish and English, and
   the preferences stored in the profile.
 

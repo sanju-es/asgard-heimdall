@@ -46,8 +46,8 @@ La consola tiene tema claro y oscuro; la elección es del operador y vive en su 
 
 - **Identidades** — usuarios y aplicaciones, con alta, edición, búsqueda, filtros,
   paginación y la cadena de estados `activa → suspendida → deshabilitada`.
-- **Permisos** — un nivel por usuario y aplicación, que se fija y se retira desde el
-  detalle de la identidad y se lista desde ambos lados.
+- **Permisos** — el nivel de un usuario en cada aplicación se muestra en su ficha; llega
+  con la integración de la aplicación y no se edita en la consola.
 - **Interfaz** — un solo armazón para toda la consola, dos temas, español e inglés, y las
   preferencias guardadas en el perfil.
 
