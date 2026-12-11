@@ -73,8 +73,13 @@ surface of the API is already designed and will be served by the token module.
 
 ## License
 
-The application code and the documentation of this repository are published under the
-license declared in the repository. Third-party components keep their own licenses.
+The source code and the documentation of this project are released under the **ISC
+license**, the same license as the source repository: use, copy, modify and distribute,
+with or without a fee, keeping the copyright notice and this permission notice in every
+copy. The full text is in [LICENSE](LICENSE).
+
+The disclaimer above and the warranty clause of the license say the same thing in two
+ways: the software comes as it is, and the author answers for nothing.
 
 ---
 
